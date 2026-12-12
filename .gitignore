@@ -1,0 +1,5 @@
+.claude/
+.DS_Store
+*.db-wal
+*.db-shm
+demo_video.mp4

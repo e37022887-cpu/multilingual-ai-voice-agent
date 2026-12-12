@@ -1,0 +1,47 @@
+{
+  "title": "Caller never settles a contradiction: newest value kept, flagged unconfirmed",
+  "covers": [
+    "unresolved contradiction",
+    "unconfirmed fields"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000007"
+      },
+      "steps": [
+        {
+          "say": "I'm Ravi, 2BHK in Pune, budget 50 lakh"
+        },
+        {
+          "say": "budget 90 lakh",
+          "expect": {
+            "pending": [
+              "budget"
+            ]
+          }
+        },
+        {
+          "say": "I want it near a school"
+        },
+        {
+          "say": "and a park nearby would be nice",
+          "expect": {
+            "pending": [],
+            "unconfirmed": [
+              "budget"
+            ],
+            "lead": {
+              "budget": "₹90 lakh"
+            }
+          }
+        }
+      ],
+      "final": {
+        "events": [
+          "clarification_unresolved"
+        ]
+      }
+    }
+  ]
+}

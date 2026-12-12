@@ -1,0 +1,29 @@
+{
+  "title": "Caller is not interested: polite close, lead disqualified",
+  "covers": [
+    "not-interested intent",
+    "disqualification"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000010",
+        "direction": "outbound"
+      },
+      "steps": [
+        {
+          "say": "Not interested, please don't call again",
+          "expect": {
+            "intent": "not_interested",
+            "ended": true
+          }
+        }
+      ],
+      "final": {
+        "status": "completed",
+        "outcome": "not_interested",
+        "tier": "DISQUALIFIED"
+      }
+    }
+  ]
+}

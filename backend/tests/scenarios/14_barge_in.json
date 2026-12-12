@@ -1,0 +1,38 @@
+{
+  "title": "Caller interrupts: only what they heard is kept",
+  "covers": [
+    "barge-in",
+    "transcript trimming"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000014"
+      },
+      "steps": [
+        {
+          "say": "I am Tara"
+        },
+        {
+          "barge_in": "Thanks, Tara."
+        },
+        {
+          "say": "2BHK in Pune",
+          "expect": {
+            "lead": {
+              "name": "Tara",
+              "requirement": "2BHK"
+            }
+          }
+        }
+      ],
+      "final": {
+        "interruptions": 1,
+        "events": [
+          "barge_in"
+        ],
+        "interrupted_turn_ends_with_ellipsis": true
+      }
+    }
+  ]
+}

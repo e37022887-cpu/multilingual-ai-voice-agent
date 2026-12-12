@@ -1,0 +1,42 @@
+{
+  "title": "Bad line: the agent asks to repeat, then gives up gracefully",
+  "covers": [
+    "low STT confidence",
+    "retries",
+    "failure reason"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000013"
+      },
+      "steps": [
+        {
+          "say": "mumble",
+          "confidence": 0.2,
+          "expect": {
+            "intent": "unclear",
+            "reply_has": [
+              "repeat"
+            ]
+          }
+        },
+        {
+          "say": "...",
+          "confidence": 0.3
+        },
+        {
+          "say": "hmm",
+          "confidence": 0.1,
+          "expect": {
+            "ended": true,
+            "failure_reason": "UNCLEAR_AUDIO"
+          }
+        }
+      ],
+      "final": {
+        "retries": 3
+      }
+    }
+  ]
+}

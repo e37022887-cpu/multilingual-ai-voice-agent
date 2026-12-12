@@ -1,0 +1,45 @@
+{
+  "title": "Second call: the agent remembers the caller",
+  "covers": [
+    "memory across calls",
+    "personalised greeting"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000015"
+      },
+      "steps": [
+        {
+          "say": "My name is Vikram, I want a 3BHK in Bengaluru"
+        },
+        {
+          "say": "budget 1.5 crore"
+        },
+        {
+          "end": "hangup"
+        }
+      ]
+    },
+    {
+      "create": {
+        "customer_phone": "+919810000015"
+      },
+      "greeting_has": [
+        "Vikram",
+        "3BHK"
+      ],
+      "steps": [
+        {
+          "say": "yes, within 6 months",
+          "expect": {
+            "lead": {
+              "requirement": "3BHK",
+              "timeline": "6 months"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

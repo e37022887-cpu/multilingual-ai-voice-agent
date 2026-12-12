@@ -1,0 +1,55 @@
+{
+  "title": "Two different budgets: the agent asks which is right",
+  "covers": [
+    "contradiction detection",
+    "clarification",
+    "resolution"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000006"
+      },
+      "steps": [
+        {
+          "say": "I'm Vikas, 2BHK in Pune, budget 50 lakh",
+          "expect": {
+            "lead": {
+              "budget": "₹50 lakh"
+            }
+          }
+        },
+        {
+          "say": "my budget is 80 lakh",
+          "expect": {
+            "pending": [
+              "budget"
+            ],
+            "lead": {
+              "budget": "₹50 lakh"
+            },
+            "reply_has": [
+              "50 lakh",
+              "80 lakh"
+            ]
+          }
+        },
+        {
+          "say": "the new one, 80 lakh",
+          "expect": {
+            "pending": [],
+            "lead": {
+              "budget": "₹80 lakh"
+            }
+          }
+        }
+      ],
+      "final": {
+        "events": [
+          "contradiction",
+          "clarification_resolved"
+        ]
+      }
+    }
+  ]
+}

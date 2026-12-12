@@ -1,0 +1,66 @@
+{
+  "title": "Interest judged from behaviour, never asked",
+  "covers": [
+    "interest inference",
+    "site-visit request"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000016"
+      },
+      "steps": [
+        {
+          "say": "I'm Sameer, looking for a 2BHK in Pune",
+          "expect": {
+            "reply_lacks": [
+              "interested",
+              "keen"
+            ]
+          }
+        },
+        {
+          "say": "budget is 80 lakh",
+          "expect": {
+            "reply_lacks": [
+              "interested",
+              "keen"
+            ]
+          }
+        },
+        {
+          "say": "within 2 months, can I visit the site this weekend?",
+          "expect": {
+            "lead": {
+              "interest_level": "high"
+            },
+            "reply_has": [
+              "site visit"
+            ],
+            "reply_lacks": [
+              "interest"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "create": {
+        "customer_phone": "+919810000017"
+      },
+      "steps": [
+        {
+          "say": "I'm Tara, a villa in Bengaluru, budget 2 crore"
+        },
+        {
+          "say": "maybe in 2 years, not sure yet",
+          "expect": {
+            "lead": {
+              "interest_level": "low"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Real Estate - Default",
+  "version": 1,
+  "description": "Scores residential property leads. Edit from the dashboard or POST /api/rules.",
+  "required_fields": ["name", "requirement", "budget"],
+  "disqualifiers": [
+    { "field": "intent", "op": "eq", "value": "not_interested", "reason": "NOT_INTERESTED" },
+    { "field": "budget.max", "op": "lt", "value": 1500000, "reason": "BUDGET_TOO_LOW" }
+  ],
+  "scoring": [
+    { "field": "interest_level", "op": "eq", "value": "high", "points": 30, "label": "High interest" },
+    { "field": "interest_level", "op": "eq", "value": "medium", "points": 15, "label": "Medium interest" },
+    { "field": "budget.max", "op": "gte", "value": 2500000, "points": 10, "label": "Budget >= 25 lakh" },
+    { "field": "budget.max", "op": "gte", "value": 5000000, "points": 15, "label": "Budget >= 50 lakh (bonus)" },
+    { "field": "timeline_months", "op": "lte", "value": 3, "points": 20, "label": "Buying within 3 months" },
+    { "field": "preferred_callback_time", "op": "exists", "points": 10, "label": "Callback time agreed" },
+    { "field": "name", "op": "exists", "points": 5, "label": "Name captured" }
+  ],
+  "tiers": [
+    { "min_score": 60, "label": "HOT", "status": "qualified" },
+    { "min_score": 35, "label": "WARM", "status": "nurture" },
+    { "min_score": 0, "label": "COLD", "status": "unqualified" }
+  ]
+}

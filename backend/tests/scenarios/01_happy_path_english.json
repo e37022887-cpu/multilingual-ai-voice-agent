@@ -1,0 +1,75 @@
+{
+  "title": "English caller qualifies and books a callback",
+  "covers": [
+    "requirement extraction",
+    "budget parsing",
+    "qualification",
+    "callback scheduling",
+    "summary"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000001"
+      },
+      "greeting_has": [
+        "Horizon Realty"
+      ],
+      "steps": [
+        {
+          "say": "Hi, I'm Rahul Sharma, looking for a 2BHK in Pune",
+          "expect": {
+            "language": "en",
+            "lead": {
+              "name": "Rahul Sharma",
+              "requirement": "2BHK",
+              "location": "Pune"
+            },
+            "reply_has": [
+              "budget"
+            ]
+          }
+        },
+        {
+          "say": "My budget is around 60 lakh",
+          "expect": {
+            "lead": {
+              "budget": "₹54 lakh - ₹66 lakh"
+            }
+          }
+        },
+        {
+          "say": "Within 3 months, I'm very interested",
+          "expect": {
+            "lead": {
+              "timeline": "3 months",
+              "interest_level": "high"
+            }
+          }
+        },
+        {
+          "say": "Tomorrow at 5 pm works",
+          "expect": {
+            "next_action": "schedule_callback",
+            "tier": "HOT",
+            "reply_has": [
+              "tomorrow",
+              "5 PM"
+            ],
+            "reply_lacks": [
+              "05:00"
+            ],
+            "ended": true,
+            "status": "completed"
+          }
+        }
+      ],
+      "final": {
+        "status": "completed",
+        "outcome": "qualified",
+        "tier": "HOT",
+        "summary": true
+      }
+    }
+  ]
+}

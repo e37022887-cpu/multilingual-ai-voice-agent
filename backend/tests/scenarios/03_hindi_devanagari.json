@@ -1,0 +1,39 @@
+{
+  "title": "Caller speaks only Hindi (Devanagari)",
+  "covers": [
+    "Hindi detection",
+    "Devanagari replies",
+    "Hindi city names"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000003"
+      },
+      "steps": [
+        {
+          "say": "मेरा नाम सुरेश है, मुझे दिल्ली में 2BHK चाहिए",
+          "expect": {
+            "language": "hi",
+            "lead": {
+              "location": "Delhi",
+              "requirement": "2BHK"
+            },
+            "reply_has": [
+              "बजट"
+            ]
+          }
+        },
+        {
+          "say": "मेरा बजट 40 लाख है",
+          "expect": {
+            "language": "hi",
+            "lead": {
+              "budget": "₹40 lakh"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

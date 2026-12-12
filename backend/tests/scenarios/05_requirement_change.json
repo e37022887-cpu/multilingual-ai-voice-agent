@@ -1,0 +1,49 @@
+{
+  "title": "Caller changes the requirement and the agent carries on",
+  "covers": [
+    "requirement change",
+    "no context loss"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000005"
+      },
+      "steps": [
+        {
+          "say": "I'm Kiran, 2BHK in Pune",
+          "expect": {
+            "lead": {
+              "requirement": "2BHK"
+            }
+          }
+        },
+        {
+          "say": "Actually, I want a 3BHK instead",
+          "expect": {
+            "lead": {
+              "requirement": "3BHK",
+              "name": "Kiran",
+              "location": "Pune"
+            },
+            "intent": "change_requirement",
+            "reply_has": [
+              "3BHK"
+            ],
+            "changes": [
+              {
+                "field": "requirement",
+                "change_type": "update"
+              }
+            ]
+          }
+        }
+      ],
+      "final": {
+        "events": [
+          "requirement_change"
+        ]
+      }
+    }
+  ]
+}

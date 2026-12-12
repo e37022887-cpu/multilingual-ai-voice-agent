@@ -1,0 +1,39 @@
+{
+  "title": "Caller switches from English to Hindi mid-call",
+  "covers": [
+    "mid-call language switching",
+    "context kept across languages"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000004"
+      },
+      "steps": [
+        {
+          "say": "Hello, I am Neha, I need a 2BHK in Bengaluru",
+          "expect": {
+            "language": "en"
+          }
+        },
+        {
+          "say": "मेरा बजट 70 लाख है",
+          "expect": {
+            "language": "hi",
+            "lead": {
+              "name": "Neha",
+              "budget": "₹70 lakh",
+              "location": "Bengaluru"
+            }
+          }
+        }
+      ],
+      "final": {
+        "events": [
+          "language_switch"
+        ],
+        "language_switches": 1
+      }
+    }
+  ]
+}

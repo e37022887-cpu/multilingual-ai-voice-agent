@@ -1,0 +1,47 @@
+{
+  "title": "Returning number gives a new name and city",
+  "covers": [
+    "name correction",
+    "contradiction on a remembered field"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000020"
+      },
+      "steps": [
+        {
+          "say": "Hi, I am Kavya, I want a 2BHK in Pune"
+        },
+        {
+          "end": "hangup"
+        }
+      ]
+    },
+    {
+      "create": {
+        "customer_phone": "+919810000020"
+      },
+      "steps": [
+        {
+          "say": "mera naam Rohan hai, mujhe Thane mein 2BHK chahiye",
+          "expect": {
+            "lead": {
+              "name": "Rohan"
+            },
+            "pending": [
+              "location"
+            ],
+            "reply_has": [
+              "Pune",
+              "Thane"
+            ],
+            "reply_lacks": [
+              "Kavya"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

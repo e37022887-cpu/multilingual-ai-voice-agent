@@ -1,0 +1,45 @@
+{
+  "title": "Callback outside calling hours is asked again",
+  "covers": [
+    "callback validation",
+    "natural date phrasing"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000018"
+      },
+      "steps": [
+        {
+          "say": "I'm Dev, 3BHK in Mumbai, budget 2 crore, within 3 months"
+        },
+        {
+          "say": "call me tomorrow at 11 pm",
+          "expect": {
+            "lead_null": [
+              "preferred_callback_time"
+            ],
+            "reply_has": [
+              "between"
+            ]
+          }
+        },
+        {
+          "say": "ok tomorrow at 5 pm then",
+          "expect": {
+            "lead_set": [
+              "preferred_callback_time"
+            ],
+            "reply_has": [
+              "tomorrow",
+              "5 PM"
+            ],
+            "reply_lacks": [
+              "05:00"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

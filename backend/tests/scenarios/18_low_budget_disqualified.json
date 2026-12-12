@@ -1,0 +1,29 @@
+{
+  "title": "Budget below the minimum: disqualified by the rules",
+  "covers": [
+    "configurable qualification rules",
+    "disqualification"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000019"
+      },
+      "steps": [
+        {
+          "say": "I'm Priya, 1BHK in Hyderabad, budget 10 lakh",
+          "expect": {
+            "tier": "DISQUALIFIED"
+          }
+        },
+        {
+          "end": "hangup"
+        }
+      ],
+      "final": {
+        "tier": "DISQUALIFIED",
+        "outcome": "unqualified"
+      }
+    }
+  ]
+}

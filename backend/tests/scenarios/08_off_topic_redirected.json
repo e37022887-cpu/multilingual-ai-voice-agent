@@ -1,0 +1,44 @@
+{
+  "title": "Off-topic question answered briefly, then back to business",
+  "covers": [
+    "off-topic handling",
+    "context kept"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000008"
+      },
+      "steps": [
+        {
+          "say": "I'm Priyanka, I want a villa in Bengaluru"
+        },
+        {
+          "say": "By the way, who won the cricket match yesterday?",
+          "expect": {
+            "intent": "off_topic",
+            "ended": false,
+            "reply_has": [
+              "budget"
+            ]
+          }
+        },
+        {
+          "say": "budget 2 crore",
+          "expect": {
+            "lead": {
+              "name": "Priyanka",
+              "requirement": "Villa",
+              "budget": "₹2 crore"
+            }
+          }
+        }
+      ],
+      "final": {
+        "events": [
+          "off_topic"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Caller asks for a real person",
+  "covers": [
+    "escalation"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000011"
+      },
+      "steps": [
+        {
+          "say": "I'm Meera. Can I talk to a real person please?",
+          "expect": {
+            "intent": "request_human",
+            "ended": true,
+            "next_action": "escalate_to_human"
+          }
+        }
+      ],
+      "final": {
+        "outcome": "escalated"
+      }
+    }
+  ]
+}

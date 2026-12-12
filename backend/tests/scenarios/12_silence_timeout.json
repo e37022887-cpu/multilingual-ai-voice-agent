@@ -1,0 +1,41 @@
+{
+  "title": "Caller goes silent: two reprompts, then the call ends",
+  "covers": [
+    "silence detection",
+    "reprompts",
+    "failure reason"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000012"
+      },
+      "steps": [
+        {
+          "silence": true,
+          "expect": {
+            "ended": false
+          }
+        },
+        {
+          "silence": true,
+          "expect": {
+            "ended": false
+          }
+        },
+        {
+          "silence": true,
+          "expect": {
+            "ended": true,
+            "failure_reason": "SILENCE_TIMEOUT"
+          }
+        }
+      ],
+      "final": {
+        "status": "failed",
+        "failure_reason": "SILENCE_TIMEOUT",
+        "silence_reprompts": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Hinglish caller, replies stay in Hinglish",
+  "covers": [
+    "Hinglish detection",
+    "Hinglish replies",
+    "Indian number words"
+  ],
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000002"
+      },
+      "steps": [
+        {
+          "say": "Mera naam Amit hai, mujhe Mumbai mein 3BHK chahiye",
+          "expect": {
+            "language": "hinglish",
+            "lead": {
+              "name": "Amit",
+              "requirement": "3BHK",
+              "location": "Mumbai"
+            }
+          }
+        },
+        {
+          "say": "Budget dedh crore hai",
+          "expect": {
+            "language": "hinglish",
+            "lead": {
+              "budget": "₹1.5 crore"
+            }
+          }
+        },
+        {
+          "say": "Do mahine mein lena hai",
+          "expect": {
+            "lead": {
+              "timeline": "2 months"
+            }
+          }
+        },
+        {
+          "say": "Kal shaam 6 baje call kar dijiye",
+          "expect": {
+            "reply_has": [
+              "kal",
+              "shaam 6 baje"
+            ],
+            "next_action": "schedule_callback",
+            "ended": true
+          }
+        }
+      ],
+      "final": {
+        "status": "completed",
+        "outcome": "qualified",
+        "tier": "HOT"
+      }
+    }
+  ]
+}

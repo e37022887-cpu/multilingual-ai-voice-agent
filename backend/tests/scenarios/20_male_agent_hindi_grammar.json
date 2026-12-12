@@ -1,0 +1,32 @@
+{
+  "title": "Male salesperson uses masculine Hindi",
+  "covers": [
+    "salesperson persona",
+    "gendered Hindi grammar"
+  ],
+  "settings": {
+    "agent_gender": "male"
+  },
+  "calls": [
+    {
+      "create": {
+        "customer_phone": "+919810000021"
+      },
+      "greeting_has": [
+        "Arjun"
+      ],
+      "steps": [
+        {
+          "say": "mujhe ghar chahiye, mera naam Kiran hai",
+          "expect": {
+            "reply_lacks": [
+              "rahi hoon",
+              "sakti hoon",
+              "karti hoon"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
